@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# DAH-GCN -- core runtime dependencies
+# ---------------------------------------------------------------------------
+# The reference implementation depends ONLY on the scientific-Python stack
+# plus PyTorch. No torch-geometric / DGL is required for the core model; the
+# graph operators are implemented from scratch with torch.sparse so the code
+# is auditable end-to-end.
+torch>=2.0
+numpy>=1.23
+scipy>=1.9
+scikit-learn>=1.1
+PyYAML>=6.0
+
+# ---------------------------------------------------------------------------
+# OPTIONAL extras -- only needed to load the *real* benchmark datasets.
+# Install manually if you want Cora/Citeseer/PubMed or ArXiv:
+#   pip install torch-geometric          # Planetoid: Cora, Citeseer, PubMed
+#   pip install ogb                       # OGB: ogbn-arxiv
+# Wiki / ACM are loaded from local .npz/.mat files (see dah_gcn/data.py).
+# ---------------------------------------------------------------------------

@@ -1,0 +1,39 @@
+# Cora configuration (requires torch-geometric: pip install torch-geometric).
+# Run: python -m scripts.train --config configs/cora.yaml
+dataset: cora
+data_root: ./data
+num_classes: 7
+
+hidden_dim: 256
+embedding_dim: 128
+latent_dim: 128
+dropout: 0.2
+
+knn_k: 10
+hyper_kh: 20
+hops_r: 2
+lambda_sp: 0.01
+add_self_loops: true
+
+lambda1: 1.0
+lambda2: 1.0
+lambda3: 0.5
+lambda4: 1.0
+
+lr: 0.001
+weight_decay: 0.0005
+max_epochs: 200
+centroid_update_interval: 10
+early_stop_patience: 50
+convergence_tol: 0.001
+min_epochs: 20
+
+student_t_alpha: 1.0
+kmeans_n_init: 10
+
+seed: 0
+device: auto
+log_dir: ./runs
+ckpt_dir: ./checkpoints
+eval_interval: 10
+experiment_name: dah_gcn_cora

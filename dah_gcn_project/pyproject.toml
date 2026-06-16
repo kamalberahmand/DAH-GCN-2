@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dah-gcn"
+version = "1.0.0"
+description = "Dual Adaptive Higher-Order Graph Convolutional Network for Attributed Graph Clustering"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "scikit-learn>=1.1",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+datasets = ["torch-geometric>=2.3", "ogb>=1.3"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["dah_gcn*"]
+
+[project.scripts]
+dah-gcn-train = "scripts.train:main"

@@ -1,0 +1,53 @@
+# Default DAH-GCN configuration (paper-faithful defaults).
+# Run: python -m scripts.train --config configs/default.yaml
+dataset: synthetic
+data_root: ./data
+num_classes: null
+
+# synthetic-graph controls
+syn_num_nodes: 600
+syn_num_classes: 6
+syn_num_features: 64
+syn_p_intra: 0.04
+syn_p_inter: 0.002
+syn_feature_sep: 1.2
+
+# architecture
+hidden_dim: 256
+embedding_dim: 128      # d'
+latent_dim: 128         # k'
+dropout: 0.2
+
+# higher-order / adaptive graph
+knn_k: 10
+hyper_kh: 20
+hops_r: 2
+lambda_sp: 0.01
+add_self_loops: true
+
+# loss weights (Eq. 17)
+lambda1: 1.0
+lambda2: 1.0
+lambda3: 0.5
+lambda4: 1.0
+
+# optimisation
+lr: 0.001
+weight_decay: 0.0005
+max_epochs: 200
+centroid_update_interval: 10
+early_stop_patience: 50
+convergence_tol: 0.001
+min_epochs: 20
+
+# clustering
+student_t_alpha: 1.0
+kmeans_n_init: 10
+
+# bookkeeping
+seed: 0
+device: auto
+log_dir: ./runs
+ckpt_dir: ./checkpoints
+eval_interval: 10
+experiment_name: dah_gcn_synthetic
